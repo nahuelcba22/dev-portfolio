@@ -10,7 +10,7 @@ export default function Home() {
     <section className="space-y-6">
       <header className="space-y-1">
         <h1 className="font-display text-3xl font-bold">Nahuel Córdoba</h1>
-        <p className="text-muted">Backend Developer</p>
+        <p className="text-muted">Full-stack Developer</p>
       </header>
 
       <p className="leading-relaxed">
