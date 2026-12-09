@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 
-const STACK = ['Node.js', 'Express', 'TypeScript', 'PostgreSQL']
-
+const STACK = ['Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'Zod', 'Neon', 'React', 'Git']
 const LINK_CLASS =
   'border-2 border-line px-3 py-1 text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent'
 
