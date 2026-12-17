@@ -35,6 +35,14 @@ export default function Home() {
         <Link to="/contacto" className={LINK_CLASS}>
           Contacto
         </Link>
+        <a
+          href="https://github.com/nahuelcba22"
+          target="_blank"
+          rel="noreferrer"
+          className={LINK_CLASS}
+        >
+          GitHub
+        </a>
       </nav>
     </section>
   )
