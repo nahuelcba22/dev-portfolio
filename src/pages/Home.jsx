@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 
 const STACK = ['Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'Zod', 'Neon', 'React', 'Git']
@@ -5,6 +6,10 @@ const LINK_CLASS =
   'border-2 border-line px-3 py-1 text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent'
 
 export default function Home() {
+  const [stackQuery, setStackQuery] = useState('')
+  const normalizedQuery = stackQuery.trim().toLowerCase()
+  const filteredStack = STACK.filter((item) => item.toLowerCase().includes(normalizedQuery))
+
   return (
     <section className="space-y-6">
       <header className="space-y-1">
@@ -19,13 +24,29 @@ export default function Home() {
 
       <div>
         <h2 className="mb-2 font-display text-lg text-accent">Stack</h2>
+        <label className="sr-only" htmlFor="stack-search">
+          Buscar tecnologías
+        </label>
+        <input
+          id="stack-search"
+          type="search"
+          value={stackQuery}
+          onChange={(event) => setStackQuery(event.target.value)}
+          placeholder="Buscar tecnologías..."
+          className="mb-3 w-full border-2 border-line bg-panel px-3 py-2 text-sm text-ink outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-accent"
+        />
         <ul className="flex flex-wrap gap-2 text-sm">
-          {STACK.map((item) => (
+          {filteredStack.map((item) => (
             <li key={item} className="border-2 border-line px-2 py-0.5">
               {item}
             </li>
           ))}
         </ul>
+        {filteredStack.length === 0 && (
+          <p className="mt-2 text-sm text-muted" role="status">
+            No se encontraron tecnologías.
+          </p>
+        )}
       </div>
 
       <nav aria-label="Siguientes pasos" className="flex flex-wrap gap-3 text-sm">
