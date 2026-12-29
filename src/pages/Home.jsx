@@ -42,11 +42,11 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        {filteredStack.length === 0 && (
-          <p className="mt-2 text-sm text-muted" role="status">
-            No se encontraron tecnologías.
-          </p>
-        )}
+        <p className="mt-2 text-sm text-muted" role="status">
+          {filteredStack.length === 0
+            ? 'No se encontraron tecnologías.'
+            : `Se muestran ${filteredStack.length} de ${STACK.length} tecnologías.`}
+        </p>
       </div>
 
       <nav aria-label="Siguientes pasos" className="flex flex-wrap gap-3 text-sm">
